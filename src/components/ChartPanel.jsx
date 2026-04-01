@@ -11,6 +11,7 @@ import {
   YAxis,
   Area,
   AreaChart,
+  Brush,
 } from 'recharts';
 import { motion } from 'framer-motion';
 
@@ -83,6 +84,13 @@ function ChartContent({ type, data, series, yAxisLabel }) {
             barSize={12}
           />
         ))}
+        <Brush 
+          dataKey="label" 
+          height={20} 
+          stroke="#00f2ff" 
+          fill="rgba(0, 0, 0, 0.2)" 
+          travellerWidth={10}
+        />
       </BarChart>
     );
   }
@@ -130,14 +138,18 @@ function ChartContent({ type, data, series, yAxisLabel }) {
           activeDot={{ r: 6, fill: item.color, stroke: '#fff', strokeWidth: 2 }}
         />
       ))}
+      <Brush 
+        dataKey="label" 
+        height={20} 
+        stroke="#00f2ff" 
+        fill="rgba(0, 0, 0, 0.2)" 
+        travellerWidth={10}
+      />
     </AreaChart>
   );
 }
 
 export default function ChartPanel({ title, subtitle, data, series, type = 'line', yAxisLabel = '', points = 24 }) {
-  const pxPerPoint = type === 'bar' ? 42 : 36;
-  const chartWidth = Math.min(Math.max(points * pxPerPoint, 320), 4800);
-
   return (
     <motion.section 
       initial={{ opacity: 0, scale: 0.98 }}
@@ -161,8 +173,8 @@ export default function ChartPanel({ title, subtitle, data, series, type = 'line
         </div>
       </div>
       
-      <div className="w-full overflow-x-auto overflow-y-hidden pb-4 scrollbar-hide">
-        <div style={{ width: `${chartWidth}px` }} className="h-[260px] min-w-full sm:h-[320px]">
+      <div className="w-full pb-4">
+        <div className="h-[260px] w-full sm:h-[320px]">
           <ResponsiveContainer width="100%" height="100%">
             <ChartContent type={type} data={data} series={series} yAxisLabel={yAxisLabel} />
           </ResponsiveContainer>

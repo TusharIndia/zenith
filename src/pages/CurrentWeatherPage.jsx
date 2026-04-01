@@ -78,6 +78,12 @@ export default function CurrentWeatherPage({ location }) {
     label: dayjs(value).format('HH:mm'),
     temperature: data.weather.hourly.temperature_2m[index],
     rainProbability: data.weather.hourly.precipitation_probability[index],
+    humidity: data.weather.hourly.relative_humidity_2m[index],
+    precipitation: data.weather.hourly.precipitation[index],
+    visibility: data.weather.hourly.visibility[index] / 1000,
+    windSpeed: data.weather.hourly.wind_speed_10m[index],
+    pm10: data.airQuality.hourly.pm10[index],
+    pm25: data.airQuality.hourly.pm2_5[index],
   }));
 
   const weeklyData = (data.weekly.time ?? []).map((value, index) => ({
@@ -133,6 +139,41 @@ export default function CurrentWeatherPage({ location }) {
       title: 'CO2 Particles',
       value: formatValue(data.snapshot.co2),
       unit: 'ppm',
+      tone: 'neutral',
+    },
+    {
+      icon: Atom,
+      title: 'PM10 Density',
+      value: formatValue(data.snapshot.pm10),
+      unit: 'µg/m³',
+      tone: 'neutral',
+    },
+    {
+      icon: Atom,
+      title: 'PM2.5 Density',
+      value: formatValue(data.snapshot.pm2_5),
+      unit: 'µg/m³',
+      tone: 'neutral',
+    },
+    {
+      icon: Gauge,
+      title: 'Carbon Monoxide',
+      value: formatValue(data.snapshot.co),
+      unit: 'µg/m³',
+      tone: 'neutral',
+    },
+    {
+      icon: Gauge,
+      title: 'Nitrogen Dioxide',
+      value: formatValue(data.snapshot.no2),
+      unit: 'µg/m³',
+      tone: 'neutral',
+    },
+    {
+      icon: Gauge,
+      title: 'Sulphur Dioxide',
+      value: formatValue(data.snapshot.so2),
+      unit: 'µg/m³',
       tone: 'neutral',
     },
     {
@@ -285,12 +326,52 @@ export default function CurrentWeatherPage({ location }) {
         />
 
         <ChartPanel
-          title="Hydraulic Flux"
-          subtitle="Precipitation probability by hour"
+          title="Atmospheric Saturation"
+          subtitle="Relative Humidity by hour"
           yAxisLabel="%"
           data={hourlyData}
           points={hourlyData.length}
-          series={[{ key: 'rainProbability', name: 'Probability', color: '#6366f1' }]}
+          series={[{ key: 'humidity', name: 'Humidity', color: '#0ea5e9' }]}
+        />
+
+        <ChartPanel
+          title="Accumulated Moisture"
+          subtitle="Precipitation by hour"
+          yAxisLabel="mm"
+          data={hourlyData}
+          points={hourlyData.length}
+          type="bar"
+          series={[{ key: 'precipitation', name: 'Volume', color: '#6366f1' }]}
+        />
+
+        <ChartPanel
+          title="Optical Range"
+          subtitle="Visibility by hour"
+          yAxisLabel="km"
+          data={hourlyData}
+          points={hourlyData.length}
+          series={[{ key: 'visibility', name: 'Visibility', color: '#10b981' }]}
+        />
+
+        <ChartPanel
+          title="Wind Velocity Dynamics"
+          subtitle="Wind Speed by hour"
+          yAxisLabel="km/h"
+          data={hourlyData}
+          points={hourlyData.length}
+          series={[{ key: 'windSpeed', name: 'Velocity', color: '#f43f5e' }]}
+        />
+
+        <ChartPanel
+          title="Particulate Concentration"
+          subtitle="PM10 & PM2.5 by hour"
+          yAxisLabel="µg/m³"
+          data={hourlyData}
+          points={hourlyData.length}
+          series={[
+            { key: 'pm10', name: 'PM10 Density', color: '#0ea5e9' },
+            { key: 'pm25', name: 'PM2.5 Density', color: '#fb923c' },
+          ]}
         />
       </section>
 
